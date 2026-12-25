@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trade Village</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d12;color:white;font-family:Arial,sans-serif}
+header{padding:22px 6%;background:#101923;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#00e68a}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{text-align:center;padding:45px 15px}
+.hero h1{font-size:38px}
+.hero span{color:#00e68a}
+.hero p{color:#aab5c0}
+section{padding:25px 6%}
+h2{color:#00e68a}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+select{background:#18232e;color:white;padding:12px;border:1px solid #00b878;border-radius:7px}
+#chart{height:520px;width:100%;background:#101923;border-radius:12px;overflow:hidden}
+.video{background:#101923;padding:20px;border-radius:12px;margin-top:15px}
+iframe{width:100%;border:0;border-radius:10px}
+.video iframe{height:350px}
+footer{text-align:center;padding:30px;color:#9ba8b5}
+.btn{display:inline-block;background:#00c982;color:#00150c;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin:8px}
+@media(max-width:600px){.hero h1{font-size:29px}#chart{height:430px}nav{margin-top:15px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">THE TRADE VILLAGE</div>
+<nav>
+<a href="#chart-section">Charts</a>
+<a href="#videos">Videos</a>
+<a href="#social">Social</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Welcome to <span>The Trade Village</span></h1>
+<p>Learn Trading | Live Charts | Trading Education</p>
+<a class="btn" href="#chart-section">Explore Charts</a>
+</div>
+
+<section id="chart-section">
+<h2>Live Trading Charts</h2>
+<div class="controls">
+<select id="symbol">
+<option value="BINANCE:BTCUSDT">Bitcoin (BTC)</option>
+<option value="BINANCE:ETHUSDT">Ethereum (ETH)</option>
+<option value="OANDA:XAUUSD">Gold (XAUUSD)</option>
+</select>
+<select id="timeframe">
+<option value="1">1 Minute</option>
+<option value="5">5 Minutes</option>
+<option value="15" selected>15 Minutes</option>
+<option value="60">1 Hour</option>
+<option value="240">4 Hours</option>
+<option value="D">1 Day</option>
+</select>
+</div>
+<div id="chart"></div>
+</section>
+
+<section id="videos">
+<h2>My Trading Videos</h2>
+<div class="video">
+<p>Latest YouTube Video</p>
+<iframe height="350"
+src="https://www.youtube-nocookie.com/embed/YOUR_YOUTUBE_VIDEO_ID"
+title="Trading video" allowfullscreen>
+</iframe>
+<p>Apna YouTube Video ID yahan replace karna hai.</p>
+<a class="btn" href="https://www.youtube.com/" target="_blank">Visit YouTube</a>
+</div>
+</section>
+
+<section id="social">
+<h2>Follow Us</h2>
+<a class="btn" href="https://www.instagram.com/the_trade_village_05/" target="_blank">Instagram</a>
+<a class="btn" href="https://www.youtube.com/" target="_blank">YouTube</a>
+</section>
+
+<footer>
+© 2026 The Trade Village | Learn. Trade. Grow.
+<p>Trading involves risk. This website is for educational purposes.</p>
+</footer>
+
+<script>
+function loadChart(){
+ const symbol=document.getElementById("symbol").value;
+ const interval=document.getElementById("timeframe").value;
+ const chart=document.getElementById("chart");
+ chart.innerHTML="";
+ const script=document.createElement("script");
+ script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+ script.async=true;
+ script.innerHTML=JSON.stringify({
+   autosize:true,
+   symbol:symbol,
+   interval:interval,
+   timezone:"Asia/Kolkata",
+   theme:"dark",
+   style:"1",
+   locale:"en",
+   allow_symbol_change:true,
+   calendar:false,
+   support_host:"https://www.tradingview.com"
+ });
+ chart.appendChild(script);
+}
+document.getElementById("symbol").addEventListener("change",loadChart);
+document.getElementById("timeframe").addEventListener("change",loadChart);
+loadChart();
+</script>
+
+</body>
+</html>
