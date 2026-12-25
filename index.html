@@ -1,120 +1,146 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Trade Village</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d12;color:white;font-family:Arial,sans-serif}
-header{padding:22px 6%;background:#101923;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#00e68a}
-nav a{color:white;text-decoration:none;margin:10px}
-.hero{text-align:center;padding:45px 15px}
-.hero h1{font-size:38px}
-.hero span{color:#00e68a}
-.hero p{color:#aab5c0}
-section{padding:25px 6%}
-h2{color:#00e68a}
-.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
-select{background:#18232e;color:white;padding:12px;border:1px solid #00b878;border-radius:7px}
-#chart{height:520px;width:100%;background:#101923;border-radius:12px;overflow:hidden}
-.video{background:#101923;padding:20px;border-radius:12px;margin-top:15px}
-iframe{width:100%;border:0;border-radius:10px}
-.video iframe{height:350px}
-footer{text-align:center;padding:30px;color:#9ba8b5}
-.btn{display:inline-block;background:#00c982;color:#00150c;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin:8px}
-@media(max-width:600px){.hero h1{font-size:29px}#chart{height:430px}nav{margin-top:15px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030a08">
+  <title>The Trade Village | Naveen Bhardwaj</title>
+  <meta name="description" content="The Trade Village — crypto, forex, gold charts and trading education by Naveen Bhardwaj.">
+  <style>
+    :root{--bg:#030907;--panel:#07130f;--panel2:#0a1914;--green:#00ef86;--green2:#00b96a;--muted:#a9bdb4;--line:rgba(0,239,134,.35);--white:#f4fff9}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 15%,#07301e 0,transparent 32%),radial-gradient(ellipse at 85% 30%,#062319 0,transparent 34%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1440px,94%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(2,10,7,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,239,134,.18)}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:13px}.brand-mark{font-size:38px;color:var(--green);line-height:1}.brand-title{font-size:22px;font-weight:900;letter-spacing:.5px}.brand-sub{color:#8dfac2;text-align:center;font-weight:700;font-style:italic;margin-top:3px;font-size:14px}
+    .navlinks{display:flex;gap:28px;align-items:center;font-weight:700}.navlinks a{color:#e7f7ee}.navlinks a:hover{color:var(--green)}
+    .connect,.btn{border:1px solid var(--green);border-radius:30px;padding:13px 22px;font-weight:800;color:var(--green);background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+    .connect:hover,.btn.primary{background:var(--green);color:#00170c;box-shadow:0 0 24px rgba(0,239,134,.24)}
+    .hero{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;align-items:center;padding:42px 0 28px}
+    .eyebrow{display:inline-block;border:1px solid var(--line);background:rgba(0,239,134,.08);color:var(--green);padding:9px 16px;border-radius:30px;font-weight:800;margin-bottom:20px}
+    h1{font-size:clamp(38px,5.2vw,72px);line-height:.98;margin:0 0 12px;font-weight:950;font-style:italic;letter-spacing:-2px}h1 span{color:var(--green)}
+    .hero-name{font-size:clamp(20px,2.2vw,29px);font-weight:800;font-style:italic;color:#9fffc9;margin:10px 0 20px}
+    .hero h2{font-size:clamp(19px,2vw,27px);margin:0 0 12px}.hero p{color:#c2d2ca;line-height:1.6;font-size:16px;max-width:560px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:22px}.btn.secondary{border-color:#82958c;color:white}.btn.secondary:hover{border-color:var(--green);color:var(--green)}
+    .chartbox,.tile,.socialbox{background:linear-gradient(145deg,rgba(10,27,20,.97),rgba(3,12,9,.98));border:1px solid var(--line);border-radius:17px;box-shadow:0 0 24px rgba(0,239,134,.07)}
+    .chartbox{padding:14px;min-height:420px}.charthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 12px;font-weight:800;font-size:18px}.live{color:var(--green);font-size:13px}
+    .chart-controls{display:flex;gap:7px;flex-wrap:wrap;margin:0 2px 12px}.chart-controls button{background:#0c1d16;border:1px solid #244b38;color:#e9fff2;padding:8px 12px;border-radius:8px;font-weight:800;cursor:pointer}.chart-controls button.active,.chart-controls button:hover{background:var(--green);color:#00170c;border-color:var(--green)}
+    #tradingview_chart{height:330px;width:100%;border-radius:10px;overflow:hidden}
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:6px 0 18px}.tile{padding:17px;display:flex;align-items:center;gap:13px;min-height:82px}.tile .ico{font-size:32px}.tile strong{display:block;font-size:16px}.tile small{color:var(--muted);display:block;margin-top:5px}.tile:hover{border-color:var(--green);transform:translateY(-2px);transition:.2s}
+    .media-grid{display:grid;grid-template-columns:1fr .72fr 1fr;gap:16px;align-items:stretch;padding:0 0 22px}.socialbox{padding:18px;min-height:230px}.social-title{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin-bottom:14px}.social-title a{color:var(--green);font-size:14px}.video-placeholder{height:145px;border-radius:12px;background:linear-gradient(135deg,#18221d,#07100c);border:1px solid #274635;display:flex;align-items:center;justify-content:center;text-align:center;color:#d8eee1;padding:18px}.play{font-size:40px;color:#ff3535;margin-right:12px}.social-copy{color:var(--muted);font-size:14px;line-height:1.5;margin-top:12px}
+    .motto{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.crown{font-size:42px;color:#f7c52e}.motto strong{font-size:clamp(24px,3vw,38px);font-style:italic}.motto strong span{color:var(--green)}.signature{font-size:22px;font-style:italic;color:#b8ffd5;margin-top:18px}
+    .section-title{font-size:26px;margin:30px 0 14px}.education{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:32px}.edu-card{background:#08150f;border:1px solid #1d4832;border-radius:14px;padding:18px}.edu-card h3{margin:0 0 8px}.edu-card p{color:var(--muted);line-height:1.5;margin:0}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:#a9bdb4}.foot{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.foot strong{color:var(--green)}.disclaimer{font-size:12px}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.chartbox{min-height:390px}.media-grid{grid-template-columns:1fr 1fr}.motto{grid-column:1/-1;grid-row:2}.tiles{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.nav{padding:14px 0;align-items:flex-start}.navlinks{display:none}.brand-title{font-size:17px}.brand-mark{font-size:30px}.connect{padding:10px 13px;font-size:13px}.hero{padding-top:28px}.chartbox{padding:10px;min-height:370px}#tradingview_chart{height:290px}.media-grid,.education{grid-template-columns:1fr}.motto{grid-column:auto;grid-row:auto}.tiles{gap:9px}.tile{padding:12px}.tile .ico{font-size:26px}.tile strong{font-size:14px}.socialbox{min-height:0}}
+  </style>
 </head>
 <body>
-
 <header>
-<div class="logo">THE TRADE VILLAGE</div>
-<nav>
-<a href="#chart-section">Charts</a>
-<a href="#videos">Videos</a>
-<a href="#social">Social</a>
-</nav>
+  <div class="wrap nav">
+    <a class="brand" href="#home">
+      <div class="brand-mark">↗</div>
+      <div><div class="brand-title">THE TRADE VILLAGE</div><div class="brand-sub">Naveen Bhardwaj</div></div>
+    </a>
+    <nav class="navlinks"><a href="#home">⌂ Home</a><a href="#markets">▥ Markets</a><a href="#videos">▶ Videos</a><a href="#social">◎ Social</a><a href="#about">ⓘ About</a></nav>
+    <a class="connect" href="https://www.instagram.com/the_trade_village_05/" target="_blank" rel="noopener">➤ Connect</a>
+  </div>
 </header>
 
-<div class="hero">
-<h1>Welcome to <span>The Trade Village</span></h1>
-<p>Learn Trading | Live Charts | Trading Education</p>
-<a class="btn" href="#chart-section">Explore Charts</a>
-</div>
+<main class="wrap" id="home">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">♛ &nbsp; Trade Smarter · Grow Stronger</div>
+      <h1>THE TRADE <span>VILLAGE</span></h1>
+      <div class="hero-name">— &nbsp; Naveen Bhardwaj &nbsp; —</div>
+      <h2>Crypto <span style="color:var(--green)">•</span> Forex <span style="color:var(--green)">•</span> Gold <span style="color:var(--green)">•</span> Trading Education</h2>
+      <p>Explore market charts, watch trading videos and build your market knowledge with The Trade Village.</p>
+      <div class="actions"><a class="btn primary" href="#markets">▥ &nbsp; Explore Markets →</a><a class="btn secondary" href="#videos">▶ &nbsp; Watch Videos</a></div>
+    </div>
+    <div class="chartbox" id="markets">
+      <div class="charthead"><span><span style="color:var(--green)">●</span> &nbsp; Live Market Charts</span><span class="live">LIVE CHART</span></div>
+      <div class="chart-controls" aria-label="Choose market">
+        <button class="active" data-symbol="BINANCE:BTCUSDT">BTC</button>
+        <button data-symbol="BINANCE:ETHUSDT">ETH</button>
+        <button data-symbol="BINANCE:SOLUSDT">SOL</button>
+        <button data-symbol="OANDA:XAUUSD">GOLD</button>
+        <button data-symbol="FX:EURUSD">EUR/USD</button>
+        <button data-symbol="FX:GBPUSD">GBP/USD</button>
+      </div>
+      <div class="chart-controls" aria-label="Choose timeframe">
+        <button data-interval="1">1m</button><button data-interval="5">5m</button><button class="active" data-interval="15">15m</button><button data-interval="60">1h</button><button data-interval="240">4h</button><button data-interval="D">1D</button>
+      </div>
+      <div id="tradingview_chart"></div>
+    </div>
+  </section>
 
-<section id="chart-section">
-<h2>Live Trading Charts</h2>
-<div class="controls">
-<select id="symbol">
-<option value="BINANCE:BTCUSDT">Bitcoin (BTC)</option>
-<option value="BINANCE:ETHUSDT">Ethereum (ETH)</option>
-<option value="OANDA:XAUUSD">Gold (XAUUSD)</option>
-</select>
-<select id="timeframe">
-<option value="1">1 Minute</option>
-<option value="5">5 Minutes</option>
-<option value="15" selected>15 Minutes</option>
-<option value="60">1 Hour</option>
-<option value="240">4 Hours</option>
-<option value="D">1 Day</option>
-</select>
-</div>
-<div id="chart"></div>
-</section>
+  <section class="tiles">
+    <a class="tile" href="#markets"><div class="ico">₿</div><div><strong>CRYPTO</strong><small>BTC, ETH, SOL</small></div></a>
+    <a class="tile" href="#markets"><div class="ico">€$</div><div><strong>FOREX</strong><small>EUR/USD, GBP/USD</small></div></a>
+    <a class="tile" href="#markets"><div class="ico">🟨</div><div><strong>GOLD</strong><small>XAU/USD</small></div></a>
+    <a class="tile" href="#about"><div class="ico">🎓</div><div><strong>EDUCATION</strong><small>Learn Trading</small></div></a>
+  </section>
 
-<section id="videos">
-<h2>My Trading Videos</h2>
-<div class="video">
-<p>Latest YouTube Video</p>
-<iframe height="350"
-src="https://www.youtube-nocookie.com/embed/YOUR_YOUTUBE_VIDEO_ID"
-title="Trading video" allowfullscreen>
-</iframe>
-<p>Apna YouTube Video ID yahan replace karna hai.</p>
-<a class="btn" href="https://www.youtube.com/" target="_blank">Visit YouTube</a>
-</div>
-</section>
+  <section class="media-grid" id="videos">
+    <div class="socialbox">
+      <div class="social-title"><span>▶ &nbsp; Latest YouTube Videos</span><a id="youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener">View All →</a></div>
+      <a class="video-placeholder" id="youtube-feature" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Your trading videos will appear here</b><br><small>Add your YouTube video link in the code</small></span></a>
+      <div class="social-copy">Trading strategies, market analysis and learning videos.</div>
+    </div>
+    <div class="motto"><div class="crown">♛</div><strong>TRADE LIKE A <span>KING</span></strong><div class="signature">Naveen Bhardwaj</div></div>
+    <div class="socialbox" id="social">
+      <div class="social-title"><span>◎ &nbsp; Instagram Reels</span><a href="https://www.instagram.com/the_trade_village_05/" target="_blank" rel="noopener">View All →</a></div>
+      <a class="video-placeholder" href="https://www.instagram.com/the_trade_village_05/" target="_blank" rel="noopener"><span style="font-size:38px;color:#f58ad7;margin-right:12px">◎</span><span><b>Follow The Trade Village</b><br><small>@the_trade_village_05</small></span></a>
+      <div class="social-copy">Visit Instagram to watch the latest reels and updates.</div>
+    </div>
+  </section>
 
-<section id="social">
-<h2>Follow Us</h2>
-<a class="btn" href="https://www.instagram.com/the_trade_village_05/" target="_blank">Instagram</a>
-<a class="btn" href="https://www.youtube.com/" target="_blank">YouTube</a>
-</section>
+  <section id="about">
+    <h2 class="section-title">Learn · Analyse · Grow</h2>
+    <div class="education">
+      <div class="edu-card"><h3>📊 Market Analysis</h3><p>Explore crypto, forex and gold charts with TradingView.</p></div>
+      <div class="edu-card"><h3>🎯 Trading Education</h3><p>Learn technical-analysis concepts and improve your market understanding.</p></div>
+      <div class="edu-card"><h3>🎬 Video Lessons</h3><p>Watch educational videos and follow The Trade Village on social media.</p></div>
+    </div>
+  </section>
+</main>
 
-<footer>
-© 2026 The Trade Village | Learn. Trade. Grow.
-<p>Trading involves risk. This website is for educational purposes.</p>
-</footer>
+<footer><div class="wrap foot"><div><strong>NAVEEN BHARDWAJ</strong> &nbsp; | &nbsp; THE TRADE VILLAGE</div><div>Learn · Analyse · Grow</div><div class="disclaimer">Educational purposes only. Trading involves risk.</div></div></footer>
 
 <script>
-function loadChart(){
- const symbol=document.getElementById("symbol").value;
- const interval=document.getElementById("timeframe").value;
- const chart=document.getElementById("chart");
- chart.innerHTML="";
- const script=document.createElement("script");
- script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
- script.async=true;
- script.innerHTML=JSON.stringify({
-   autosize:true,
-   symbol:symbol,
-   interval:interval,
-   timezone:"Asia/Kolkata",
-   theme:"dark",
-   style:"1",
-   locale:"en",
-   allow_symbol_change:true,
-   calendar:false,
-   support_host:"https://www.tradingview.com"
- });
- chart.appendChild(script);
-}
-document.getElementById("symbol").addEventListener("change",loadChart);
-document.getElementById("timeframe").addEventListener("change",loadChart);
-loadChart();
+  let currentSymbol = "BINANCE:BTCUSDT";
+  let currentInterval = "15";
+  function loadChart(){
+    const box = document.getElementById("tradingview_chart");
+    box.innerHTML = "";
+    const frame = document.createElement("iframe");
+    const params = new URLSearchParams({
+      symbol: currentSymbol, interval: currentInterval, hide_side_toolbar: "0",
+      allow_symbol_change: "true", saveimage: "0", theme: "dark", style: "1",
+      timezone: "Asia/Kolkata", locale: "en", withdateranges: "1",
+      hide_top_toolbar: "0", details: "0", calendar: "0", studies: "[]"
+    });
+    frame.src = "https://www.tradingview.com/widgetembed/?" + params.toString();
+    frame.title = "TradingView live market chart";
+    frame.width = "100%"; frame.height = "100%";
+    frame.style.border = "0"; frame.allowFullscreen = true;
+    box.appendChild(frame);
+  }
+  document.querySelectorAll("[data-symbol]").forEach(button => {
+    button.addEventListener("click", () => {
+      currentSymbol = button.dataset.symbol;
+      document.querySelectorAll("[data-symbol]").forEach(b => b.classList.toggle("active", b === button));
+      loadChart();
+    });
+  });
+  document.querySelectorAll("[data-interval]").forEach(button => {
+    button.addEventListener("click", () => {
+      currentInterval = button.dataset.interval;
+      document.querySelectorAll("[data-interval]").forEach(b => b.classList.toggle("active", b === button));
+      loadChart();
+    });
+  });
+  loadChart();
 </script>
-
 </body>
 </html>
